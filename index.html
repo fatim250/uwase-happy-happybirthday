@@ -87,9 +87,24 @@ footer{text-align:center;padding:25px;color:#cda9b8;font-size:.75rem;letter-spac
         <button class="primary" id="next-question" style="display:none;margin-top:8px">Next question…</button>
       </div>
       <div class="question-step" id="question-two">
-        <p class="step-label">Question 02 · Birthday priorities</p>
-        <p>Now, what should happen first today?</p>
-        <p class="tiny">There is one answer that shows you have excellent priorities. 😌</p>
+        <p class="step-label">Question 02 · A tiny confession</p>
+        <p>Okay… do you love me? 🥺❤️</p>
+        <p class="tiny">Be honest. I promise this is only a tiny bit dramatic. 😂</p>
+        <div class="choice-row">
+          <button class="choice" id="love-yes">YES, of course! ❤️</button>
+          <button class="choice" id="love-no">No 🙃</button>
+        </div>
+        <p class="journey-reply" id="love-reply" aria-live="polite"></p>
+        <div class="choice-row" id="love-final-choices" style="display:none">
+          <button class="choice" id="love-confirm-yes">Okay okay, YES! 😂❤️</button>
+          <button class="choice" id="love-confirm-no">No, really. Let's continue.</button>
+        </div>
+        <button class="primary" id="next-to-cake" style="display:none;margin-top:8px">Next question…</button>
+      </div>
+      <div class="question-step" id="question-three">
+        <p class="step-label">Question 03 · Birthday priorities</p>
+        <p>One last very serious question… what comes first?</p>
+        <p class="tiny">Choose carefully. The birthday committee is watching. 😌</p>
         <div class="choice-row">
           <button class="choice" data-priority="cake">Cake first. Obviously. 🍰</button>
           <button class="choice" data-priority="letter">Open your birthday letter 💌</button>
@@ -181,6 +196,35 @@ document.querySelectorAll('[data-role]').forEach(button => {
 nextQuestion.addEventListener('click', () => {
   document.getElementById('question-one').classList.remove('active');
   document.getElementById('question-two').classList.add('active');
+  journey.scrollIntoView({behavior:'smooth', block:'center'});
+});
+const loveReply = document.getElementById('love-reply');
+const loveFinalChoices = document.getElementById('love-final-choices');
+const nextToCake = document.getElementById('next-to-cake');
+let noCount = 0;
+document.getElementById('love-yes').addEventListener('click', () => {
+  loveReply.textContent = 'I knew it. 😌❤️ Screenshot this answer for the official birthday records. You just made me smile.';
+  loveFinalChoices.style.display = 'none';
+  nextToCake.style.display = 'inline-block';
+});
+document.getElementById('love-no').addEventListener('click', () => {
+  noCount = 1;
+  loveReply.textContent = 'NO?! 😭 Wait… are you absolutely sure? I even made you a whole birthday website!';
+  loveFinalChoices.style.display = 'flex';
+});
+document.getElementById('love-confirm-yes').addEventListener('click', () => {
+  loveReply.textContent = 'I KNEW IT! 😂❤️ I will pretend I was not worried for those 2 seconds.';
+  loveFinalChoices.style.display = 'none';
+  nextToCake.style.display = 'inline-block';
+});
+document.getElementById('love-confirm-no').addEventListener('click', () => {
+  loveReply.textContent = 'Okay, I respect the honesty. 😂 No pressure — you still deserve a lovely birthday. Let’s keep the surprise going.';
+  loveFinalChoices.style.display = 'none';
+  nextToCake.style.display = 'inline-block';
+});
+nextToCake.addEventListener('click', () => {
+  document.getElementById('question-two').classList.remove('active');
+  document.getElementById('question-three').classList.add('active');
   journey.scrollIntoView({behavior:'smooth', block:'center'});
 });
 document.querySelectorAll('[data-priority]').forEach(button => {
