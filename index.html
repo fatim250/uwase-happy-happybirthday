@@ -22,6 +22,14 @@ button{font:inherit}.serif{font-family:'Playfair Display',serif}.gold{color:var(
 .primary{margin-top:34px;border:1px solid var(--gold);background:linear-gradient(135deg,#e3c78c,#c79b55);color:#3b1427;padding:15px 25px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 10px 35px #16061155;transition:.25s}
 .primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px #16061188}
 .scroll{position:absolute;bottom:25px;left:0;right:0;color:#e8c6d2;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.journey{display:none;max-width:560px;margin:28px auto 0;padding:24px;border:1px solid #d9b87588;border-radius:22px;background:#ffffff10;backdrop-filter:blur(8px);animation:rise .6s ease both}
+.journey.show{display:block}.journey p{font:1.35rem/1.5 'Playfair Display',serif;color:var(--blush);margin:0 0 17px}
+.journey .tiny{font: .83rem/1.6 'DM Sans',sans-serif;color:#f0d5df;margin:0 0 17px}
+.choice-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.choice{border:1px solid #d9b875;background:#fff8f1;color:#4b1732;border-radius:999px;padding:12px 17px;font-weight:600;cursor:pointer;transition:.2s}
+.choice:hover{transform:translateY(-2px);background:#f7dce5}
+.journey-reply{min-height:25px;margin:17px 0 0!important;font: .9rem/1.6 'DM Sans',sans-serif!important;color:#ffe6ee!important}
+#letter{display:none}#letter.revealed{display:block;animation:rise .8s ease both}
 section{padding:95px 22px}.wrap{max-width:900px;margin:auto}.center{text-align:center}.kicker{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 h2{font:500 clamp(2.2rem,6vw,4rem)/1.1 'Playfair Display',serif;margin:14px 0 20px}
 .lead{color:#e9cbd6;line-height:1.85;max-width:650px;margin:0 auto}
@@ -62,7 +70,17 @@ footer{text-align:center;padding:25px;color:#cda9b8;font-size:.75rem;letter-spac
     <div class="eyebrow">A little something made just for you</div>
     <h1 class="serif">Happy Birthday,<span>Uwase Happy</span></h1>
     <p>Some days deserve more than an ordinary message. This little corner of the internet is here to celebrate you, and the wonderful person you are.</p>
-    <button class="primary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Open your little surprise <span aria-hidden="true">✦</span></button>
+    <button class="primary" id="start-surprise">I have a tiny birthday question… ✦</button>
+    <div class="journey" id="journey" aria-live="polite">
+      <p>Uwase Happy, are you ready to be celebrated like the main character you are?</p>
+      <p class="tiny">Please answer carefully. This is a very serious birthday investigation. (Not really. 😄)</p>
+      <div class="choice-row">
+        <button class="choice" id="yes-choice">YES, obviously! 💅</button>
+        <button class="choice" id="snack-choice">Can I get cake first? 🍰</button>
+      </div>
+      <p class="journey-reply" id="journey-reply"></p>
+      <button class="primary" id="reveal-letter" style="display:none;margin-top:8px">Okay, let the birthday magic begin ✨</button>
+    </div>
   </div>
   <div class="scroll">Made with care · 01.01.2027</div>
 </header>
@@ -120,6 +138,29 @@ footer{text-align:center;padding:25px;color:#cda9b8;font-size:.75rem;letter-spac
 </section>
 <footer>Created with care for Uwase Happy · 01 January 2027</footer>
 <script>
+const startButton = document.getElementById('start-surprise');
+const journey = document.getElementById('journey');
+const reply = document.getElementById('journey-reply');
+const revealButton = document.getElementById('reveal-letter');
+startButton.addEventListener('click', () => {
+  journey.classList.add('show');
+  startButton.textContent = 'The birthday question is waiting below ↓';
+  journey.scrollIntoView({behavior:'smooth', block:'center'});
+});
+document.getElementById('yes-choice').addEventListener('click', () => {
+  reply.textContent = 'Excellent choice. Your birthday VIP status has officially been confirmed. 👑';
+  revealButton.style.display = 'inline-block';
+});
+document.getElementById('snack-choice').addEventListener('click', () => {
+  reply.textContent = 'Honestly? Correct. Cake first, compliments immediately after. You deserve both. 🍰❤️';
+  revealButton.style.display = 'inline-block';
+});
+revealButton.addEventListener('click', () => {
+  const letter = document.getElementById('letter');
+  letter.classList.add('revealed');
+  letter.scrollIntoView({behavior:'smooth', block:'start'});
+  startButton.textContent = 'Surprise unlocked ♥';
+});
 const target = new Date('2027-01-01T00:00:00');
 function updateCountdown(){
  const now = new Date();
